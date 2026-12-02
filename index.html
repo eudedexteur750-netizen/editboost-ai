@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>EditBoost AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090812;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:20px;
+  border-bottom:1px solid #292137;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#a855f7}
+button,select,input,textarea{font:inherit}
+button{
+  cursor:pointer;border:0;border-radius:10px;
+  padding:12px 17px;font-weight:bold;
+}
+.lang{background:#21182e;color:white}
+.container{max-width:750px;margin:auto;padding:25px 18px}
+.hero{text-align:center;padding:35px 5px}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 span{color:#a855f7}
+.hero p{color:#aaa;line-height:1.6}
+.tag{
+  display:inline-block;background:#261438;
+  color:#d8a5ff;padding:8px 13px;
+  border-radius:30px;font-size:12px;margin-bottom:18px
+}
+.panel{
+  background:#12101d;border:1px solid #30233f;
+  padding:20px;border-radius:16px;margin-bottom:20px
+}
+h2{font-size:19px;margin-bottom:17px}
+label{display:block;color:#ccc;font-size:14px;margin:15px 0 8px}
+input,select,textarea{
+  width:100%;padding:13px;border-radius:9px;
+  background:#090812;border:1px solid #40304f;
+  color:white;outline:none;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{
+  border-color:#a855f7
+}
+.upload{
+  border:2px dashed #7540a0;
+  padding:25px;text-align:center;
+  border-radius:12px;color:#c99bf0;
+  cursor:pointer;display:block;
+}
+.upload input{display:none}
+#videoName{font-size:12px;color:#aaa;margin-top:10px}
+.primary{
+  width:100%;background:linear-gradient(90deg,#7725c8,#a855f7);
+  color:white;margin-top:20px;padding:16px;
+}
+.primary:disabled{opacity:.6}
+.result{display:none}
+.result h3{color:#c084fc;margin:18px 0 8px}
+.result p{color:#ddd;line-height:1.6;white-space:pre-wrap}
+.copy{
+  background:#2b1b3c;color:#d9b5ff;
+  margin-top:20px;width:100%;
+}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+.small{font-size:12px;color:#888;line-height:1.5;margin-top:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EditBoost <span>AI.</span></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="tag" id="tag">YOUR AI VIDEO ASSISTANT</div>
+  <h1 id="heroTitle">Monte mieux.<br><span>Crée plus vite.</span></h1>
+  <p id="heroText">Ton assistant intelligent pour améliorer tes vidéos et créer du contenu captivant.</p>
+</section>
+
+<section class="panel">
+  <h2 id="workspace">🚀 Ton espace de création</h2>
+
+  <label id="videoLabel">Importer une vidéo (facultatif)</label>
+  <label class="upload">
+    <span id="uploadText">＋ Choisir une vidéo depuis ton téléphone</span>
+    <input type="file" id="video" accept="video/*">
+  </label>
+  <p id="videoName"></p>
+
+  <label id="platformLabel">Plateforme</label>
+  <select id="platform">
+    <option value="TikTok">TikTok</option>
+    <option value="YouTube">YouTube</option>
+    <option value="Instagram">Instagram Reels</option>
+  </select>
+
+  <label id="typeLabel">Type de vidéo</label>
+  <select id="type">
+    <option value="Gaming">Gaming / Gameplay</option>
+    <option value="Anime">Anime Edit</option>
+    <option value="Lifestyle">Lifestyle</option>
+    <option value="Business">Business</option>
+    <option value="Tutorial">Tutoriel</option>
+    <option value="Other">Autre</option>
+  </select>
+
+  <label id="objectiveLabel">Ton objectif</label>
+  <select id="objective">
+    <option value="Views">Obtenir plus de vues</option>
+    <option value="Engagement">Augmenter l'engagement</option>
+    <option value="Followers">Gagner des abonnés</option>
+    <option value="Professional">Créer une vidéo professionnelle</option>
+  </select>
+
+  <label id="descriptionLabel">Décris ton idée de vidéo</label>
+  <textarea id="description" placeholder="Ex : Un montage gaming avec des transitions rapides et une musique dynamique..."></textarea>
+
+  <button class="primary" id="generate" onclick="generate()">⚡ Générer mon plan de montage</button>
+  <p class="small" id="disclaimer">Prototype : les suggestions sont générées localement à partir de modèles. Aucune vidéo n'est envoyée à un serveur.</p>
+</section>
+
+<section class="panel result" id="result">
+  <h2 id="resultTitle">✨ Ton plan de création</h2>
+
+  <h3 id="hookTitle">🎯 Hook (accroche)</h3>
+  <p id="hook"></p>
+
+  <h3 id="editingTitle">🎬 Conseils de montage</h3>
+  <p id="editing"></p>
+
+  <h3 id="captionTitle">📝 Légende proposée</h3>
+  <p id="caption"></p>
+
+  <h3 id="checkTitle">✅ Checklist</h3>
+  <p id="checklist"></p>
+
+  <button class="copy" id="copyBtn" onclick="copyResult()">📋 Copier les résultats</button>
+</section>
+
+</main>
+
+<footer>© 2026 EditBoost AI — Create without limits.</footer>
+
+<script>
+let english = false;
+let output = "";
+
+const translations = {
+  fr:{
+    tag:"TON ASSISTANT VIDÉO INTELLIGENT",
+    workspace:"🚀 Ton espace de création",
+    videoLabel:"Importer une vidéo (facultatif)",
+    uploadText:"＋ Choisir une vidéo depuis ton téléphone",
+    platformLabel:"Plateforme",
+    typeLabel:"Type de vidéo",
+    objectiveLabel:"Ton objectif",
+    descriptionLabel:"Décris ton idée de vidéo",
+    placeholder:"Ex : Un montage gaming avec des transitions rapides...",
+    generate:"⚡ Générer mon plan de montage",
+    disclaimer:"Prototype : les suggestions sont générées localement à partir de modèles. Aucune vidéo n'est envoyée à un serveur.",
+    resultTitle:"✨ Ton plan de création",
+    hookTitle:"🎯 Hook (accroche)",
+    editingTitle:"🎬 Conseils de montage",
+    captionTitle:"📝 Légende proposée",
+    checkTitle:"✅ Checklist",
+    copy:"📋 Copier les résultats",
+    copied:"Résultats copiés !",
+    error:"Décris ton idée de vidéo avant de continuer.",
+    video:"Vidéo sélectionnée : ",
+    hook:"Et si cette vidéo devenait ton meilleur contenu ?",
+    edit:"Commence par une séquence captivante. Supprime les passages inutiles. Utilise des coupes dynamiques et des transitions adaptées. Ajoute des sous-titres lisibles et soigne le rythme.",
+    caption:"Voici un aperçu de mon nouveau contenu ! 🔥 Qu'en penses-tu ? Dis-le en commentaire !",
+    check:"1. Vérifier la qualité vidéo.\n2. Soigner les premières secondes.\n3. Synchroniser les transitions.\n4. Ajouter des sous-titres.\n5. Vérifier le son.\n6. Ajouter un appel à l'action."
+  },
+  en:{
+    tag:"YOUR AI VIDEO ASSISTANT",
+    workspace:"🚀 Your creative workspace",
+    videoLabel:"Upload a video (optional)",
+    uploadText:"＋ Choose a video from your phone",
+    platformLabel:"Platform",
+    typeLabel:"Video type",
+    objectiveLabel:"Your objective",
+    descriptionLabel:"Describe your video idea",
+    placeholder:"Ex: A gaming edit with fast transitions...",
+    generate:"⚡ Generate my editing plan",
+    disclaimer:"Prototype: suggestions are generated locally from templates. No video is uploaded to a server.",
+    resultTitle:"✨ Your creation plan",
+    hookTitle:"🎯 Hook",
+    editingTitle:"🎬 Editing tips",
+    captionTitle:"📝 Suggested caption",
+    checkTitle:"✅ Checklist",
+    copy:"📋 Copy results",
+    copied:"Results copied!",
+    error:"Describe your video idea first.",
+    video:"Selected video: ",
+    hook:"What if this video became your best content?",
+    edit:"Start with an engaging scene. Remove unnecessary parts. Use dynamic cuts and suitable transitions. Add readable subtitles and maintain a good rhythm.",
+    caption:"Here is a preview of my new content! 🔥 What do you think? Tell me in the comments!",
+    check:"1. Check video quality.\n2. Make the opening seconds engaging.\n3. Synchronize transitions.\n4. Add subtitles.\n5. Check audio.\n6. Add a call to action."
+  }
+};
+
+function t(key){
+  return translations[english ? "en":"fr"][key];
+}
+
+function toggleLang(){
+  english = !english;
+  document.getElementById("langBtn").textContent = english ? "FR":"EN";
+
+  const ids = [
+    "tag","workspace","videoLabel","uploadText",
+    "platformLabel","typeLabel","objectiveLabel",
+    "descriptionLabel","generate","disclaimer",
+    "resultTitle","hookTitle","editingTitle",
+    "captionTitle","checkTitle","copyBtn"
+  ];
+
+  ids.forEach(id=>{
+    document.getElementById(id).textContent = t(id);
+  });
+
+  document.getElementById("description").placeholder=t("placeholder");
+}
+
+document.getElementById("video").addEventListener("change",function(){
+  const file=this.files[0];
+  document.getElementById("videoName").textContent=
+    file ? t("video")+file.name : "";
+});
+
+function generate(){
+  const description=document.getElementById("description").value.trim();
+
+  if(!description){
+    alert(t("error"));
+    return;
+  }
+
+  const platform=document.getElementById("platform").value;
+  const type=document.getElementById("type").value;
+  const objective=document.getElementById("objective").value;
+
+  const extra = english
+    ? `Platform: ${platform}\nVideo type: ${type}\nGoal: ${objective}\nIdea: ${description}`
+    : `Plateforme : ${platform}\nType : ${type}\nObjectif : ${objective}\nIdée : ${description}`;
+
+  const hook = t("hook");
+  const edit = t("edit");
+  const caption = t("caption");
+  const checklist = t("check");
+
+  document.getElementById("hook").textContent=hook;
+  document.getElementById("editing").textContent=edit;
+  document.getElementById("caption").textContent=caption;
+  document.getElementById("checklist").textContent=checklist;
+
+  output = `${extra}\n\n${hook}\n\n${edit}\n\n${caption}\n\n${checklist}`;
+
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+async function copyResult(){
+  try{
+    await navigator.clipboard.writeText(output);
+    alert(t("copied"));
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=output;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert(t("copied"));
+  }
+}
+</script>
+
+</body>
+  </html>
+  
