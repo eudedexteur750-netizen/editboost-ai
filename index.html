@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EditBoost AI</title>
+
+<style>
+:root {
+  --bg: #08070d;
+  --panel: #12101b;
+  --purple: #8b5cf6;
+  --violet: #a855f7;
+  --text: #f5f3ff;
+  --muted: #aaa4bd;
+  --border: #292238;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 40px;
+  background: radial-gradient(circle at top, #21113c, var(--bg) 48%);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 720px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--violet);
+}
+
+#language {
+  background: var(--panel);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 9px;
+  border-radius: 9px;
+}
+
+.hero {
+  text-align: center;
+  margin: 35px 0 28px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 7vw, 44px);
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: var(--violet);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.panel {
+  background: rgba(18,16,27,0.96);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 19px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+select, textarea, input[type="file"] {
+  width: 100%;
+  background: #0b0912;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+select:focus, textarea:focus {
+  outline: 1px solid var(--purple);
+  border-color: var(--purple);
+}
+
+.file-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#fileName {
+  color: #c4b5fd;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.main-btn, .copy-btn {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  padding: 15px;
+  margin-top: 20px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg, #7c3aed, #a855f7);
+}
+
+.main-btn:active, .copy-btn:active {
+  transform: scale(0.98);
+}
+
+.result {
+  display: none;
+}
+
+.result h2 {
+  color: #c4b5fd;
+  font-size: 21px;
+}
+
+.result-card {
+  background: #0d0b15;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 13px;
+}
+
+.result-card h3 {
+  color: #c4b5fd;
+  font-size: 15px;
+  margin-top: 0;
+}
+
+.result-card p {
+  color: #e8e4f2;
+  line-height: 1.65;
+  white-space: pre-line;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">EDITBOOST <span>AI</span></div>
+  <select id="language" onchange="toggleLang()">
+    <option value="fr">FR</option>
+    <option value="en">EN</option>
+  </select>
+</header>
+
+<section class="hero">
+  <h1 id="heroTitle">Boostez vos <span>montages.</span></h1>
+  <p id="heroText">
+    Des idées, des hooks et des conseils de montage
+    pour améliorer vos contenus.
+  </p>
+</section>
+
+<section class="panel">
+
+  <label id="platformLabel" for="platform">Plateforme</label>
+  <select id="platform">
+    <option value="TikTok">TikTok</option>
+    <option value="YouTube">YouTube</option>
+    <option value="Instagram">Instagram</option>
+  </select>
+
+  <label id="typeLabel" for="type">Type de contenu</label>
+  <select id="type">
+    <option value="Gaming">Gaming</option>
+    <option value="Anime">Anime</option>
+    <option value="Lifestyle">Lifestyle</option>
+    <option value="Business">Business</option>
+    <option value="Tutorial">Tutorial</option>
+    <option value="Other">Autre</option>
+  </select>
+
+  <label id="objectiveLabel" for="objective">Objectif</label>
+  <select id="objective">
+    <option value="Views">Obtenir des vues</option>
+    <option value="Engagement">Augmenter l'engagement</option>
+    <option value="Followers">Gagner des abonnés</option>
+    <option value="Professional">Améliorer la qualité</option>
+  </select>
+
+  <label id="descriptionLabel" for="description">
+    Décris ton idée de vidéo
+  </label>
+  <textarea id="description"
+    placeholder="Ex : Montage MLBB avec un Savage de Lancelot, cuts rapides et phonk..."></textarea>
+
+  <label id="uploadLabel" for="video">
+    Ajouter une vidéo (facultatif)
+  </label>
+  <input type="file" id="video" accept="video/*">
+  <div id="fileName"></div>
+  <p class="file-note" id="fileNote">
+    Le fichier n'est pas analysé. Son nom est simplement affiché.
+  </p>
+
+  <button class="main-btn" id="generateBtn" onclick="generate()">
+    Générer mes recommandations
+  </button>
+
+</section>
+
+<section class="panel result" id="result">
+  <h2 id="resultTitle">Tes recommandations</h2>
+
+  <div class="result-card">
+    <h3 id="hookTitle">🎯 Hook d'ouverture</h3>
+    <p id="hook"></p>
+  </div>
+
+  <div class="result-card">
+    <h3 id="editingTitle">✂️ Plan de montage</h3>
+    <p id="editing"></p>
+  </div>
+
+  <div class="result-card">
+    <h3 id="effectsTitle">✨ Effets recommandés</h3>
+    <p id="effects"></p>
+  </div>
+
+  <div class="result-card">
+    <h3 id="qualityTitle">📱 Format et qualité</h3>
+    <p id="quality"></p>
+  </div>
+
+  <div class="result-card">
+    <h3 id="captionTitle">📝 Légende proposée</h3>
+    <p id="caption"></p>
+  </div>
+
+  <div class="result-card">
+    <h3 id="checkTitle">✅ Checklist finale</h3>
+    <p id="checklist"></p>
+  </div>
+
+  <button class="copy-btn" id="copyBtn" onclick="copyResult()">
+    Copier les résultats
+  </button>
+</section>
+
+<footer>
+  EditBoost AI — Create better content.
+</footer>
+
+</div>
+
+<script>
+let output = "";
+let english = false;
+
+const translations = {
+  fr: {
+    heroTitle: 'Boostez vos <span>montages.</span>',
+    heroText: "Des idées, des hooks et des conseils de montage pour améliorer vos contenus.",
+    platformLabel: "Plateforme",
+    typeLabel: "Type de contenu",
+    objectiveLabel: "Objectif",
+    descriptionLabel: "Décris ton idée de vidéo",
+    uploadLabel: "Ajouter une vidéo (facultatif)",
+    fileNote: "Le fichier n'est pas analysé. Son nom est simplement affiché.",
+    generateBtn: "Générer mes recommandations",
+    resultTitle: "Tes recommandations",
+    hookTitle: "🎯 Hook d'ouverture",
+    editingTitle: "✂️ Plan de montage",
+    effectsTitle: "✨ Effets recommandés",
+    qualityTitle: "📱 Format et qualité",
+    captionTitle: "📝 Légende proposée",
+    checkTitle: "✅ Checklist finale",
+    copyBtn: "Copier les résultats",
+    copied: "Résultats copiés !",
+    error: "Décris ton idée de vidéo avant de continuer.",
+    emptyFile: "Aucun fichier sélectionné.",
+    objectives: {
+      Views: "Obtenir des vues",
+      Engagement: "Augmenter l'engagement",
+      Followers: "Gagner des abonnés",
+      Professional: "Améliorer la qualité"
+    }
+  },
+
+  en: {
+    heroTitle: 'Boost your <span>edits.</span>',
+    heroText: "Get ideas, hooks and editing tips to improve your content.",
+    platformLabel: "Platform",
+    typeLabel: "Content type",
+    objectiveLabel: "Goal",
+    descriptionLabel: "Describe your video idea",
+    uploadLabel: "Add a video (optional)",
+    fileNote: "The file is not analyzed. Only its name is displayed.",
+    generateBtn: "Generate my recommendations",
+    resultTitle: "Your recommendations",
+    hookTitle: "🎯 Opening hook",
+    editingTitle: "✂️ Editing plan",
+    effectsTitle: "✨ Recommended effects",
+    qualityTitle: "📱 Format and quality",
+    captionTitle: "📝 Suggested caption",
+    checkTitle: "✅ Final checklist",
+    copyBtn: "Copy results",
+    copied: "Results copied!",
+    error: "Describe your video idea before continuing.",
+    emptyFile: "No file selected.",
+    objectives: {
+      Views: "Get views",
+      Engagement: "Increase engagement",
+      Followers: "Gain followers",
+      Professional: "Improve quality"
+    }
+  }
+};
+
+function toggleLang() {
+  english = document.getElementById("language").value === "en";
+  const lang = english ? translations.en : translations.fr;
+
+  document.documentElement.lang = english ? "en" : "fr";
+
+  Object.keys(lang).forEach(key => {
+    if (key === "objectives") return;
+    const element = document.getElementById(key);
+    if (element) element.innerHTML = lang[key];
+  });
+
+  document.getElementById("description").placeholder = english
+    ? "Example: MLBB montage with a Lancelot Savage, fast cuts and phonk..."
+    : "Ex : Montage MLBB avec un Savage de Lancelot, cuts rapides et phonk...";
+}
+
+document.getElementById("video").addEventListener("change", function() {
+  const file = this.files[0];
+  document.getElementById("fileName").textContent = file
+    ? file.name
+    : (english ? translations.en.emptyFile : translations.fr.emptyFile);
+});
+
+function generate() {
+  const description = document.getElementById("description").value.trim();
+
+  if (!description) {
+    alert(english ? translations.en.error : translations.fr.error);
+    return;
+  }
+
+  const platform = document.getElementById("platform").value;
+  const type = document.getElementById("type").value;
+  const objective = document.getElementById("objective").value;
+
+  const gaming = type === "Gaming" ||
+    /gaming|game|mlbb|mobile legends|gameplay|kill|rank|savage|lancelot/i.test(description);
+
+  const anime = type === "Anime" ||
+    /anime|manga|amv|phonk/i.test(description);
+
+  const shortVideo = platform === "TikTok" || platform === "Instagram";
+
+  const hooksFR = gaming ? [
+    "Attends la fin : cette action va te surprendre !",
+    "Ce moment sur le jeu était complètement inattendu !",
+    "Une seule action peut tout changer dans une partie !"
+  ] : anime ? [
+    "Ce personnage mérite un montage légendaire.",
+    "Prépare-toi à découvrir cet edit sous un autre angle.",
+    "Le rythme change tout dans ce montage."
+  ] : [
+    "Voici une idée que tu ne devrais pas manquer.",
+    "Reste jusqu'à la fin pour découvrir le résultat.",
+    "Une idée simple peut devenir un contenu captivant."
+  ];
+
+  const hooksEN = gaming ? [
+    "Wait until the end: this play will surprise you!",
+    "This gaming moment was completely unexpected!",
+    "One move can change the entire match!"
+  ] : anime ? [
+    "This character deserves an legendary edit.",
+    "Get ready to see this edit differently.",
+    "The rhythm changes everything in this montage."
+  ] : [
+    "Here is an idea you should not miss.",
+    "Stay until the end to see the result.",
+    "A simple idea can become great content."
+  ];
+
+  const seed = description.length + type.length + platform.length;
+  const hook = (english ? hooksEN : hooksFR)[seed % 3];
+
+  let editing;
+  let effects;
+
+  if (english) {
+    editing = shortVideo
+      ? "1. Start with the most interesting moment.\n2. Remove unnecessary pauses.\n3. Sync cuts with the music.\n4. Alternate fast cuts and slow motion.\n5. Use smooth transitions.\n6. Add readable subtitles.\n7. Finish with a call to action."
+      : "1. Build a clear introduction.\n2. Organize your sequences.\n3. Remove unnecessary footage.\n4. Improve transitions.\n5. Balance music and sound.\n6. Finish with a clear conclusion.";
+
+    effects = gaming
+      ? "Dynamic zoom, slow motion, subtle flash and light camera shake."
+      : anime
+      ? "Glow, beat-synced flash and subtle motion blur."
+      : "Smooth transitions, color correction and subtle animations.";
+  } else {
+    editing = shortVideo
+      ? "1. Commence par le moment le plus intéressant.\n2. Supprime les temps morts.\n3. Synchronise les coupes avec la musique.\n4. Alterne coupes rapides et ralentis.\n5. Utilise des transitions fluides.\n6. Ajoute des sous-titres lisibles.\n7. Termine avec un appel à l'action."
+      : "1. Construis une introduction claire.\n2. Organise les séquences.\n3. Supprime les passages inutiles.\n4. Travaille les transitions.\n5. Équilibre le son et la musique.\n6. Termine avec une conclusion efficace.";
+
+    effects = gaming
+      ? "Zoom dynamique, ralenti, flash discret et shake léger."
+      : anime
+      ? "Glow, flash synchronisé avec la musique et motion blur léger."
+      : "Transitions fluides, correction colorimétrique et animations discrètes.";
+  }
+
+  const quality = english
+    ? (platform === "YouTube"
+      ? "Use 16:9 for standard videos or 9:16 for Shorts. Export in 1080p when possible."
+      : "Use vertical 9:16 format. Recommended resolution: 1080 × 1920.")
+    : (platform === "YouTube"
+      ? "Utilise le format 16:9 pour les vidéos classiques ou 9:16 pour Shorts. Exporte en 1080p si possible."
+      : "Utilise le format vertical 9:16. Résolution conseillée : 1080 × 1920.");
+
+  const objectiveText = (english ? translations.en : translations.fr).objectives[objective];
+
+  const caption = english
+    ? `${hook}\n\n${description}\n\nWhat do you think? Share your opinion in the comments!`
+    : `${hook}\n\n${description}\n\nQu'en penses-tu ? Donne ton avis en commentaire !`;
+
+  const checklist = english
+    ? `Platform: ${platform}\nContent: ${type}\nGoal: ${objectiveText}\n\nFinal checks:\n1. Check the resolution.\n2. Improve the opening seconds.\n3. Sync the cuts.\n4. Check the subtitles.\n5. Balance the audio.\n6. Review the final video.`
+    : `Plateforme : ${platform}\nContenu : ${type}\nObjectif : ${objectiveText}\n\nVérifications finales :\n1. Vérifier la résolution.\n2. Soigner les premières secondes.\n3. Synchroniser les coupes.\n4. Vérifier les sous-titres.\n5. Contrôler le volume sonore.\n6. Vérifier le rendu final.`;
+
+  const labels = english
+    ? ["Editing plan", "Recommended effects", "Format and quality", "Suggested caption", "Final checklist"]
+    : ["Plan de montage", "Effets recommandés", "Format et qualité", "Légende proposée", "Checklist finale"];
+
+  document.getElementById("hook").textContent = hook;
+  document.getElementById("editing").textContent = editing;
+  document.getElementById("effects").textContent = effects;
+  document.getElementById("quality").textContent = quality;
+  document.getElementById("caption").textContent = caption;
+  document.getElementById("checklist").textContent = checklist;
+
+  output =
+    `${hookTitleText()}\n${hook}\n\n` +
+    `${labels[0]}\n${editing}\n\n` +
+    `${labels[1]}\n${effects}\n\n` +
+    `${labels[2]}\n${quality}\n\n` +
+    `${labels[3]}\n${caption}\n\n` +
+    `${labels[4]}\n${checklist}`;
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+}
+
+function hookTitleText() {
+  return english ? "Opening hook" : "Hook d'ouverture";
+}
+
+async function copyResult() {
+  try {
+    await navigator.clipboard.writeText(output);
+    alert(english ? translations.en.copied : translations.fr.copied);
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = output;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert(english ? translations.en.copied : translations.fr.copied);
+  }
+}
+</script>
+
+</body>
+  </html>
+  
