@@ -277,7 +277,98 @@ function generate(){
   document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
-async function copyResult(){
+
+function generate(){
+  const description = document.getElementById("description").value.trim();
+
+  if(!description){
+    alert(t("error"));
+    return;
+  }
+
+  const platform = document.getElementById("platform").value;
+  const type = document.getElementById("type").value;
+  const objective = document.getElementById("objective").value;
+
+  const gaming = /gaming|game|mlbb|mobile legends|gameplay|kill|rank/i.test(description);
+  const anime = /anime|manga|edit|phonk|amv/i.test(description);
+  const shortVideo = platform === "TikTok" || platform === "Instagram";
+
+  const hooks = gaming
+    ? [
+        "Ce moment sur le jeu était complètement inattendu !",
+        "Attends la fin : le meilleur moment arrive !",
+        "Une action, une décision, un résultat incroyable."
+      ]
+    : anime
+    ? [
+        "Ce personnage mérite un montage légendaire.",
+        "Le rythme change tout dans cet edit.",
+        "Une ambiance, une transformation, une nouvelle énergie."
+      ]
+    : [
+        "Voici une nouvelle façon de voir les choses.",
+        "Reste jusqu'à la fin pour découvrir le résultat.",
+        "Une idée simple peut devenir un contenu captivant."
+      ];
+
+  const hash = description.length + type.length;
+  const hook = hooks[hash % hooks.length];
+
+  const editing = shortVideo
+    ? `1. Commence directement par le moment le plus intéressant.
+2. Supprime les temps morts.
+3. Synchronise les coupes avec la musique.
+4. Alterne plans rapides et ralentis.
+5. Utilise des transitions simples et fluides.
+6. Ajoute des sous-titres lisibles.
+7. Termine avec un appel à l'action.`
+    : `1. Construis une introduction claire.
+2. Organise les séquences dans un ordre logique.
+3. Supprime les passages inutiles.
+4. Travaille les transitions.
+5. Équilibre le son et la musique.
+6. Termine avec une conclusion efficace.`;
+
+  const effects = gaming
+    ? "Effets suggérés : zoom dynamique, ralenti sur les actions importantes, flash discret et shake léger."
+    : anime
+    ? "Effets suggérés : glow, flash synchronisé, motion blur léger et transitions au rythme de la musique."
+    : "Effets suggérés : transitions fluides, correction colorimétrique et animations discrètes.";
+
+  const quality = platform === "YouTube"
+    ? "Format conseillé : 16:9 pour une vidéo classique, ou 9:16 pour Shorts."
+    : "Format conseillé : vertical 9:16, résolution 1080 × 1920.";
+
+  const caption = `${hook}\n\n${description}\n\nQu'en penses-tu ? Donne ton avis en commentaire !`;
+
+  const checklist = `Plateforme : ${platform}
+Type : ${type}
+Objectif : ${objective}
+
+${effects}
+
+${quality}
+
+Vérifications :
+1. Vérifier la résolution.
+2. Soigner les premières secondes.
+3. Synchroniser les coupes.
+4. Vérifier les sous-titres.
+5. Contrôler le volume sonore.
+6. Vérifier le rendu final.`;
+
+  document.getElementById("hook").textContent = hook;
+  document.getElementById("editing").textContent = editing;
+  document.getElementById("caption").textContent = caption;
+  document.getElementById("checklist").textContent = checklist;
+
+  output = `${hook}\n\n${editing}\n\n${caption}\n\n${checklist}`;
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    }
+    
   try{
     await navigator.clipboard.writeText(output);
     alert(t("copied"));
